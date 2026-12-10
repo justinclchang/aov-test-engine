@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d12"><title>AOV Test Engine · iPad</title>
+<style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Noto Sans TC",sans-serif;background:#080b0f;color:#e8eef3;--line:#29343e;--muted:#94a3ae;--accent:#8fc8e2}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b0f;overscroll-behavior:none}button,input,select{font:inherit}button{touch-action:manipulation}#view{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 38%,#29343e 0%,#121920 48%,#07090c 100%)}#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#top{position:fixed;z-index:3;left:env(safe-area-inset-left);top:env(safe-area-inset-top);padding:10px 13px;pointer-events:none;text-shadow:0 2px 8px #000}#top strong{font-size:13px;letter-spacing:.13em}#top small{display:block;color:#a9b7c1;font-size:10px;margin-top:3px}
+#panel{position:fixed;z-index:4;right:env(safe-area-inset-right);top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);width:min(340px,39vw);overflow:auto;overscroll-behavior:contain;background:rgba(11,16,21,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-left:1px solid #35414b;padding:16px 14px 26px;scrollbar-width:thin}
+h1{font-size:16px;margin:0 0 3px;letter-spacing:.05em}.sub{font-size:10px;color:var(--muted);margin-bottom:13px}h2{font-size:11px;letter-spacing:.13em;color:#9eb4c2;margin:18px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}.field{margin:10px 0}.field label{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#c8d2d9;margin-bottom:5px}.field input[type=range]{width:100%;height:26px;accent-color:var(--accent)}.btn{min-height:40px;padding:9px 10px;background:#1b2730;border:1px solid #3b4b57;border-radius:8px;color:#eaf1f5;font-size:12px}.btn:active{background:#304653}.btn.primary{background:#244456;border-color:#4c7b92}.row{display:flex;gap:7px}.row .btn{flex:1;min-width:0}.check{font-size:11px;color:#c5d0d8;display:flex;gap:9px;align-items:center;margin:9px 0;min-height:25px}.check input{width:18px;height:18px;accent-color:var(--accent)}select{width:100%;min-height:40px;background:#18222a;color:#e8eef3;border:1px solid #394955;padding:8px;border-radius:8px;font-size:12px}.status{font-size:10px;line-height:1.55;color:#a7b5bf;background:#090e13;border:1px solid #26333d;border-radius:8px;padding:10px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}.hint{font-size:10px;line-height:1.55;color:#85949f;margin:9px 1px}.tag{display:inline-block;border:1px solid #3b5664;border-radius:4px;padding:3px 6px;color:#b5d8e8;font-size:9px;margin:3px 3px 0 0}#file{display:none}.quick{position:fixed;z-index:3;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:6px;max-width:calc(100vw - 24px);flex-wrap:wrap}.quick button{background:#101820d9;border:1px solid #50616d;color:#e7f0f5;border-radius:8px;padding:9px 11px;font-size:11px;backdrop-filter:blur(10px)}#load{width:100%;min-height:44px}.drop{border:1px dashed #536977;border-radius:8px;padding:10px;text-align:center;color:#9eafba;font-size:10px;margin-top:8px}
+@media (orientation:portrait){#panel{left:0;right:0;top:auto;bottom:0;width:100%;max-height:46dvh;border-left:0;border-top:1px solid #35414b;border-radius:16px 16px 0 0;padding:12px 14px calc(16px + env(safe-area-inset-bottom))}#panel:before{content:"";display:block;width:36px;height:4px;border-radius:4px;background:#56636d;margin:0 auto 10px}#top{top:calc(8px + env(safe-area-inset-top))}#top small{max-width:65vw}.quick{bottom:calc(46dvh + 10px + env(safe-area-inset-bottom));left:8px}.quick button{padding:8px 9px}}
+@media (max-width:700px) and (orientation:landscape){#panel{width:300px}#quick{left:8px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head><body>
+<div id="view"></div><div id="top"><strong>AOV TEST ENGINE</strong><small>iPad touch edition · UE5.8-inspired review</small></div>
+<div class="quick"><button data-view="front">正面</button><button data-view="side">側面</button><button data-view="back">背面</button><button data-view="threeq">3/4</button></div>
+<aside id="panel"><h1>AOV TEST ENGINE</h1><div class="sub">v0.2 · iPad 觸控最佳化預覽器</div>
+<button class="btn primary" id="load">從「檔案」選取 GLB 模型</button><input id="file" type="file" accept=".glb,model/gltf-binary">
+<div class="drop">建議使用單一 .GLB 檔；iPad 不支援直接載入含外部相依檔的散裝 GLTF。</div>
+<h2>RENDERING · 渲染</h2>
+<div class="field"><label>曝光 Exposure <span id="expv">1.00</span></label><input id="exposure" type="range" min="0.35" max="2.2" step="0.01" value="1"></div>
+<div class="field"><label>環境反射強度 <span id="envv">0.85</span></label><input id="env" type="range" min="0" max="2" step="0.01" value="0.85"></div>
+<div class="field"><label>主光強度 <span id="keyv">3.0</span></label><input id="key" type="range" min="0" max="8" step="0.1" value="3"></div>
+<select id="environment"><option value="studio">暗色攝影棚</option><option value="neutral">中性灰棚</option><option value="dramatic">高反差輪廓光</option></select>
+<label class="check"><input id="ground" type="checkbox" checked> 地面</label><label class="check"><input id="grid" type="checkbox"> 尺度網格</label>
+<h2>MODEL QA · 模型檢查</h2><div class="row"><button class="btn" id="frame">模型置中</button><button class="btn" id="reset">重設視角</button></div>
+<label class="check"><input id="wire" type="checkbox"> Wireframe 線框</label><label class="check"><input id="bones" type="checkbox"> 顯示骨架（需有蒙皮）</label><label class="check"><input id="axes" type="checkbox"> 座標軸</label>
+<div class="field"><label>模型比例 <span id="scalev">1.00×</span></label><input id="scale" type="range" min="0.5" max="1.5" step="0.01" value="1"></div>
+<h2>ANIMATION · 動畫</h2><select id="clip"><option value="-1">選擇動畫片段</option></select><div class="row"><button class="btn" id="play">播放</button><button class="btn" id="stop">暫停</button></div><div class="field"><label>播放速度 <span id="speedv">1.00×</span></label><input id="speed" type="range" min="0.1" max="2" step="0.05" value="1"></div>
+<h2>MATERIAL QA · 材質檢查</h2><select id="mat"><option value="">選擇材質</option></select><div class="field"><label>Metalness <span id="metalv">—</span></label><input id="metal" type="range" min="0" max="1" step="0.01" value="0.5"></div><div class="field"><label>Roughness <span id="roughv">—</span></label><input id="rough" type="range" min="0" max="1" step="0.01" value="0.5"></div>
+<div class="status" id="status">尚未載入模型。觸控：單指旋轉、雙指縮放／平移。材質調整只影響預覽，不會改寫原始 GLB。</div>
+<p class="hint">畫面採 Three.js PBR、ACES Filmic 色調映射及程序化攝影棚反射。這是模型檢查器，不等同 UE5.8；不包含 Nanite、Lumen、Chaos 或 GASP 執行環境。</p>
+</aside><script type="module" src="./engine.js"></script></body></html>
